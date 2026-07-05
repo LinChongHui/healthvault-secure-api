@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.5/phpunit.xsd"
+    bootstrap="vendor/autoload.php"
+    colors="true"
+    stopOnFailure="false"
+    verbose="true"
+    testdox="true"
+    cacheResult="false">
+    
+    <testsuites>
+        <testsuite name="Security Test Suite">
+            <directory suffix="Test.php">tests</directory>
+        </testsuite>
+        <testsuite name="Cryptographic Tests">
+            <file>tests/CryptoVaultTest.php</file>
+        </testsuite>
+        <testsuite name="Authentication Tests">
+            <file>tests/AuthTest.php</file>
+        </testsuite>
+        <testsuite name="Integration Tests">
+            <file>tests/IntegrationTest.php</file>
+        </testsuite>
+    </testsuites>
+    
+    <coverage>
+        <include>
+            <directory suffix=".php">classes</directory>
+            <directory suffix=".php">config</directory>
+        </include>
+        <exclude>
+            <directory suffix=".php">tests</directory>
+            <directory suffix=".php">vendor</directory>
+            <directory suffix=".php">logs</directory>
+        </exclude>
+        <report>
+            <html outputDirectory="coverage/html"/>
+            <text outputFile="coverage/coverage.txt"/>
+            <clover outputFile="coverage/clover.xml"/>
+        </report>
+    </coverage>
+    
+    <php>
+        <ini name="memory_limit" value="256M"/>
+        <ini name="error_reporting" value="E_ALL"/>
+        <ini name="display_errors" value="On"/>
+    </php>
+    
+</phpunit>
